@@ -1,0 +1,68 @@
+
+{% extends "base.html" %}
+
+{% block title %}ShopEase | Online Shopping{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="eyebrow">WELCOME TO SHOPEASE</span>
+        <h1>Find Your Next<br>Favourite Gadget.</h1>
+        <p>Explore our collection of electronics and accessories at great prices.</p>
+        <a href="#products" class="shop-button">Explore Products</a>
+    </div>
+    <div class="hero-art">
+        <span>🎧</span>
+        <span>⌚</span>
+        <span>💻</span>
+    </div>
+</section>
+
+<section class="products-section" id="products">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">OUR COLLECTION</span>
+            <h2>Featured Products</h2>
+        </div>
+        <span class="product-count">{{ products|length }} Products</span>
+    </div>
+
+    <div class="product-grid">
+        {% for product in products %}
+        <article class="product-card">
+            <a href="{{ url_for('product_details', product_id=product.id) }}"
+               class="product-image">
+                {% if product.category == "Audio" %}
+                    <span>🎧</span>
+                {% elif product.category == "Wearables" %}
+                    <span>⌚</span>
+                {% elif product.name == "Mechanical Keyboard" %}
+                    <span>⌨️</span>
+                {% elif product.name == "Gaming Mouse" %}
+                    <span>🖱️</span>
+                {% elif product.name == "Laptop Stand" %}
+                    <span>💻</span>
+                {% else %}
+                    <span>🔌</span>
+                {% endif %}
+            </a>
+
+            <div class="product-info">
+                <span class="category">{{ product.category }}</span>
+                <h3>{{ product.name }}</h3>
+                <div class="product-bottom">
+                    <strong>₹{{ "{:,.0f}".format(product.price) }}</strong>
+                    <form action="{{ url_for('add_to_cart', product_id=product.id) }}"
+                          method="POST">
+                        <button type="submit" class="add-button">Add +</button>
+                    </form>
+                </div>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}
+

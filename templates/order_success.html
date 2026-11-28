@@ -1,0 +1,34 @@
+
+{% extends "base.html" %}
+
+{% block title %}Order Confirmed | ShopEase{% endblock %}
+
+{% block content %}
+
+<section class="success-container">
+    <div class="success-icon">✓</div>
+
+    <span class="eyebrow">ORDER COMPLETED</span>
+    <h1>Thank you for shopping!</h1>
+
+    <p>Your demo order has been placed successfully.</p>
+
+    <div class="order-card">
+        <span>Demo Order ID</span>
+        <h2>SH-{{ "%05d"|format(order_id) }}</h2>
+
+        <span>Order Total</span>
+        <h2>₹{{ "{:,.0f}".format(total) }}</h2>
+
+        <span class="demo-note">
+            This is a simulated order. No payment was processed.
+        </span>
+    </div>
+
+    <a href="{{ url_for('home') }}" class="shop-button">
+        Continue Shopping
+    </a>
+</section>
+
+{% endblock %}
+

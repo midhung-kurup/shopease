@@ -1,0 +1,97 @@
+
+{% extends "base.html" %}
+
+{% block title %}Shopping Cart | ShopEase{% endblock %}
+
+{% block content %}
+
+<section class="cart-section">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">YOUR SELECTION</span>
+            <h1>Shopping Cart</h1>
+        </div>
+        <a href="{{ url_for('home') }}" class="back-link">
+            Continue Shopping
+        </a>
+    </div>
+
+    {% if cart_items %}
+    <div class="cart-layout">
+        <div class="cart-items">
+            {% for item in cart_items %}
+            <div class="cart-item">
+                <div class="cart-product-icon">
+                    {% if item.category == "Audio" %}🎧
+                    {% elif item.category == "Wearables" %}⌚
+                    {% elif item.name == "Mechanical Keyboard" %}⌨️
+                    {% elif item.name == "Gaming Mouse" %}🖱️
+                    {% elif item.name == "Laptop Stand" %}💻
+                    {% else %}🔌
+                    {% endif %}
+                </div>
+
+                <div class="cart-product-info">
+                    <h3>{{ item.name }}</h3>
+                    <span class="category">{{ item.category }}</span>
+                    <strong>₹{{ "{:,.0f}".format(item.price) }}</strong>
+                </div>
+
+                <form action="{{ url_for('update_cart', product_id=item.id) }}"
+                      method="POST" class="quantity-form">
+                    <label for="quantity-{{ item.id }}">Qty</label>
+                    <input id="quantity-{{ item.id }}"
+                           type="number" name="quantity"
+                           value="{{ item.quantity }}"
+                           min="0" max="10">
+                    <button type="submit" class="add-button">Update</button>
+                </form>
+
+                <strong class="item-subtotal">
+                    ₹{{ "{:,.0f}".format(item.subtotal) }}
+                </strong>
+            </div>
+            {% endfor %}
+        </div>
+
+        <aside class="order-summary">
+            <h2>Order Summary</h2>
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <strong>₹{{ "{:,.0f}".format(total) }}</strong>
+            </div>
+            <div class="summary-row">
+                <span>Shipping</span>
+                <strong>Free</strong>
+            </div>
+            <div class="summary-total">
+                <span>Total</span>
+                <strong>₹{{ "{:,.0f}".format(total) }}</strong>
+            </div>
+
+            <form action="{{ url_for('checkout') }}" method="POST">
+                <button type="submit" class="shop-button checkout-button">
+                    Place Demo Order
+                </button>
+            </form>
+
+            <p class="demo-note">
+                Demo only. No real payment will be collected.
+            </p>
+        </aside>
+    </div>
+
+    {% else %}
+    <div class="empty-cart">
+        <span>🛒</span>
+        <h2>Your cart is empty</h2>
+        <p>Explore our products and add something you like.</p>
+        <a href="{{ url_for('home') }}" class="shop-button">
+            Browse Products
+        </a>
+    </div>
+    {% endif %}
+</section>
+
+{% endblock %}
+
